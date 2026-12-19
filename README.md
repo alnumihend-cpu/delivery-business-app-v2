@@ -133,34 +133,41 @@ The application could also be used to help consumers locate nearby stores that s
 
 ---
 
+
 ## 6. Features & Benefits
 
-| Feature | Benefit for the Partner | MVP or Later? |
+| Feature | Benefit for the Partner | Status |
 |---|---|---|
-| Online product ordering | Allows store owners to submit orders directly and reduces miscommunication. | MVP |
-| Automatic store follow-up reminders | Identifies stores that have not received a delivery in 30 days. | MVP |
-| Permanent data storage | Keeps orders, deliveries, payments, and store information saved and organized. | MVP |
-| Nearby store locator | Helps consumers find nearby stores carrying the business's products. | Later |
-| Email and text notifications | Improves communication with customers and workers. | Later |
+| Online retailer ordering | Reduces forgotten orders and miscommunication. | Implemented |
+| Manager and worker portals | Organizes employee responsibilities. | Implemented |
+| Delivery assignments | Allows managers to assign deliveries and store visits. | Implemented |
+| Payment tracking | Tracks outstanding balances, payments, and employees who collect money. | Implemented |
+| Automatic 30-day follow-up reminders | Identifies stores requiring follow-up visits. | Implemented |
+| Local data storage | Preserves information after refreshing the application. | Implemented |
+| Centralized database storage | Allows access across multiple devices. | Future improvement |
 
 ### MVP (Minimum Viable Product)
 
-- Online product ordering connected to the existing business dashboard.
-- Automatic 30-day store follow-up reminders.
-- Permanent storage of business records.
+- Online retailer ordering and order management.
+- Delivery assignments and automatic 30-day store follow-up reminders.
+- Payment tracking and local data storage.
 
-### Later
+### Future Improvements
 
+- Supabase database integration and secure employee authentication.
+- Hamburger navigation menu for the Manager Portal.
+- Retailer order acceptance notifications.
 - Nearby store locator for consumers.
 - Automatic email and text notifications.
 
-### Not Doing
+### Not Doing in This Version
 
 - Online payment processing.
 - Live GPS delivery tracking.
 - Automatic delivery route optimization.
 
 ---
+
 
 ## 7. Tech Stack & Architecture
 
@@ -170,39 +177,44 @@ The application could also be used to help consumers locate nearby stores that s
 
 **Why:** A web application allows the business owner, delivery workers, and store owners to access the system from their phones, tablets, or computers without installing an application.
 
-### Planned Tech Stack
+### Tech Stack
 
 | Piece | Choice | Why |
 |---|---|---|
-| Front end | React, JavaScript, HTML, CSS | Reuse the existing interface and build new features. |
-| Back end / automation logic | JavaScript and Supabase | Process customer orders and identify stores requiring follow-ups. |
-| Data | Supabase (PostgreSQL) | Permanently store orders, payments, store information, and delivery history. |
-| Outside services / APIs | Supabase API | Connect the application to the database. |
-| Hosting | Vercel | Make the application accessible online. |
-| Development tools | VS Code, GitHub, GitHub Copilot | Develop, manage, and improve the existing project. |
+| Front end | React, JavaScript, HTML, CSS | Build interactive interfaces. |
+| Development tool | Vite | Develop and test the application. |
+| Application logic | JavaScript | Manage orders, deliveries, payments, and follow-ups. |
+| Data storage | localStorage | Save information within the browser. |
+| Development tools | VS Code, GitHub, GitHub Copilot | Develop and improve the application. |
 
-### Planned Architecture
+### Architecture
 
-An order is placed via the web application. The order is saved in the database and displayed on the business owner's dashboard. The owner will be able to handle orders, delivery statuses, and payment tracking.
+The application consists of three portals:
 
-It also provides a review of the last delivery date for each store and identifies stores that haven't received a delivery in 30 days.
+- **Retailer Portal:** Submit wholesale orders.
+- **Manager Portal:** Manage orders, employees, stores, deliveries, payments, and follow-ups.
+- **Worker Portal:** View assigned deliveries, update delivery statuses, and record payments.
+
+The portals use shared localStorage within the same browser to maintain and update information.
 
 ### Architecture Diagram
 
 ```mermaid
 flowchart TD
-    A[Store Owner] --> B[Online Order Form]
-    B --> C[Supabase Database]
-    C --> D[Business Dashboard]
-    D --> E[Manage Orders and Deliveries]
-    D --> F[Track Payments]
-    C --> G[30-Day Follow-up Check]
-    G --> D
+    A[Retailer Portal] --> D[Application Logic]
+    B[Manager Portal] --> D
+    C[Worker Portal] --> D
+    D --> E[LocalStorage]
+    E --> D
 ```
 
-### Data Privacy
+### Data Privacy and Current Limitations
 
-Business records, customer information, and payment balances should only be accessible to authorized users. Database access controls will be required before using real business data.
+The current version uses localStorage to save information within the browser. It is a functional prototype intended for testing and demonstration using fictional business data.
+
+The application does not currently synchronize data across different devices or provide production-level authentication.
+
+Supabase integration, secure authentication, and centralized database storage are planned future improvements.
 
 ---
 
@@ -210,33 +222,47 @@ Business records, customer information, and payment balances should only be acce
 
 ### The problem we heard
 
-Coordinating orders, deliveries, payments, and store visits with notebooks, messages, Excel, and memory makes it challenging to stay organized. This can cause lost orders, missed payments, unnecessary trips, and lost chances of follow-up calls to stores.
+Managing orders, deliveries, payments, and store visits using notebooks, text messages, Excel, and memory makes it difficult to stay organized. This can lead to forgotten orders, missed payments, unnecessary trips, and missed follow-up opportunities.
 
-### What we're building
+### What we built
 
-We are improving the existing Delivery Business App to make it easier for the business to manage its daily operations.
+I improved the existing Delivery Business App by creating three separate portals for managers, delivery workers, and retailers.
 
-Store owners will be able to place orders online, while the business owner can manage orders, track payments, view delivery history, and identify stores that have not received a delivery in 30 days.
+- Retailers can submit wholesale orders.
+- Managers can manage orders, assign deliveries, organize store visits, and track payments.
+- Workers can view assigned deliveries, update delivery statuses, and record payments.
+- The system identifies stores that have not received a delivery in 30 days.
+- Managers can view payment history, including the names of employees who collected payments.
 
 ### How it will help
 
 - Save time and reduce unnecessary trips and gas expenses.
 - Reduce forgotten orders and payments.
-- Improve communication between the business and its customers.
+- Improve communication between managers, workers, and retailers.
 - Keep business records organized in one place.
+- Improve employee accountability.
 - Maintain stronger relationships with stores through regular follow-ups.
 
 ### What you'll need to do
 
-Owners of stores will be placing their orders online. Orders will be checked, delivery statuses will be updated, and payments will be recorded by the business owner and delivery workers.
-
-The system will automatically identify stores that have not received a delivery in 30 days.
+- Retailers submit their orders through the Retailer Portal.
+- Managers review orders and assign deliveries or store visits.
+- Workers complete assigned deliveries and record payments.
+- Managers review payment history, store balances, and follow-up reminders.
 
 ### What it won't do yet
 
-The first version will not include online payments, live GPS tracking, or automatic delivery route planning.
+The current application is a functional prototype that stores information locally in the browser.
 
-A future improvement would be to find nearby stores carrying the business's products and thus make the products more accessible and reach more customers.
+Future improvements include:
+
+- Centralized database storage using Supabase.
+- Secure employee authentication and cross-device access.
+- Hamburger navigation menu for the Manager Portal.
+- Retailer order acceptance notifications.
+- Nearby store locator for consumers.
+
+This version does not include online payment processing, live GPS tracking, or automatic delivery route planning.
 
 ---
 
@@ -252,27 +278,15 @@ A future improvement would be to find nearby stores carrying the business's prod
 
 **Date:** [To be added]
 
-**Format:** [In person / Phone / Video call]
+**Format:** Video call
 
 **Partner:** Business owner and manager
 
-### Partner Quotes
+### Partner Feedback 
 
-> [To be added after the demonstration.]
+Manager Portal Navigation: I recommended adding a hamburger menu (three horizontal lines) to keep the Manager Portal cleaner and easier to navigate. My business partner agreed that displaying everything on one page looked somewhat cluttered. I made some improvements to the layout by adding arrows and expandable and collapsible sections, but a navigation menu could further improve the user experience.
 
-> [To be added after the demonstration.]
-
-### What worked
-
-[Features the partner found useful.]
-
-### What didn't work or was confusing
-
-[Issues or difficulties identified by the partner.]
-
-### What they'd want next
-
-[Additional features or improvements requested by the partner.]
+Order Acceptance Confirmation: My business partner asked how retailers would know whether their submitted orders had been accepted. This highlighted the need for an order confirmation or notification feature that informs retailers when the manager accepts their orders.
 
 ---
 
@@ -288,7 +302,11 @@ I also got to know the significance of having a priority list of features, user 
 
 ### Development Experience
 
-[To be completed after development and testing.]
+During the development of Product 2, I improved my existing React application instead of starting from scratch. I used GitHub Copilot to assist with coding, debugging, and implementing new features.
+
+I created separate portals for managers, delivery workers, and retailers. I also added delivery assignments, employee roles, payment tracking, and expandable sections to improve navigation.
+
+One of the main challenges was connecting the different portals and ensuring that information was updated correctly. I tested the application by submitting orders, assigning deliveries, completing deliveries, and recording payments. This experience helped me understand the importance of testing, organizing code, protecting business information, and improving an application based on real user feedback.
 
 ---
 
