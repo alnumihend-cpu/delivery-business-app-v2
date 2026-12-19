@@ -9,7 +9,7 @@ Product 2 builds upon my original Delivery Business App. The proposed improvemen
 **Partner's role:** Owner & Manager  
 **Team:** Hend  
 **Course:** CMP 464/343 — Product 2  
-**Live demo:** Coming soon
+**Demo video:** (https://drive.google.com/file/d/155H7ncdXdoxWUyiaXvxAFtcDlYmIVqzL/view?usp=sharing)
 
 ---
 
@@ -65,6 +65,10 @@ Customers place orders through phone calls or text messages. Delivery workers al
 ### Best quote
 
 > "We want to make things easier for both our business and our customers, while also helping consumers find and purchase our products at stores near them."
+
+### Conversation #2 · 12/18/2026 · Video Call
+
+During the second conversation, I demonstrated the working application to my business partner and received feedback about its functionality, navigation, and retailer order confirmation.
 
 ---
 
@@ -207,6 +211,16 @@ flowchart TD
     D --> E[LocalStorage]
     E --> D
 ```
+### Automatic Store Follow-Up
+
+```mermaid
+flowchart LR
+    A[Trigger: Follow-up check] --> B[Logic: Check last delivery date]
+    B --> C{30 days or more?}
+    C -->|Yes| D[Flag store for follow-up]
+    C -->|No| E[No follow-up needed]
+```
+
 
 ### Data Privacy and Current Limitations
 
@@ -268,15 +282,25 @@ This version does not include online payment processing, live GPS tracking, or a
 
 ## 9. Demo
 
-**Demo video:** [To be added after development]
+**Demo video:** https://drive.google.com/file/d/155H7ncdXdoxWUyiaXvxAFtcDlYmIVqzL/view?usp=sharing 
 
-**Live application:** [To be added after deployment]
+**Live application:** Currently runs locally using Vite.
+
+### How to Run the Application
+
+```bash
+cd client
+npm install
+npm run dev
+```
+
+Open http://localhost:5173/ after starting the application.
 
 ---
 
 ## 10. Partner Feedback
 
-**Date:** [To be added]
+**Date:** 12/18/2026
 
 **Format:** Video call
 
